@@ -1,0 +1,79 @@
+# =========================================
+# APP DE SEGUIMIENTO DE RENDIMIENTO DEPORTIVO
+# =========================================
+
+# Función para calcular el promedio de tiempos
+def calcular_promedio(tiempos):
+    # sum() suma todos los elementos de la lista
+    # len() devuelve la cantidad de elementos
+    return sum(tiempos) / len(tiempos)
+
+
+# Función principal del programa
+def main():
+
+    # Mensaje de bienvenida
+    print("=====================================")
+    print(" Hola, soy tu app de seguimiento")
+    print(" de rendimiento deprotivo ")
+    print("=====================================")
+
+    # Diccionario donde se guardarán los datos
+    # Clave: nombre del deportista
+    # Valor: lista de tiempos
+    deportistas = {}
+
+    # Se solicita la cantidad de deportistas
+    n = int(input("\nPor favor, indica cuántos deprotistas deseas registrar: "))
+
+    # Bucle para registrar cada deportista
+    for i in range(n):
+
+        print("\n--- Registro de deportista ---")
+
+        # Se solicita el nombre
+        nombre = input("Ingresa el nonbre del deportista: ")
+
+        # Lista donde se guardarán los 3 tiempos
+        tiempos = []
+
+        # Bucle para ingresar los 3 tiempos
+        for j in range(3):
+            tiempo = float(input(f"Ingrese el tiempo {j+1}: "))
+            tiempos.append(tiempo)  # Se agrega el tiempo a la lista
+
+        # Se guarda en el diccionario
+        deportistas[nombre] = tiempos
+
+  
+    print("\n=====================================")
+    print(" RESULTADOS 📊")
+    print("=====================================")
+
+    # Variables para encontrar al mejor deportista
+    mejor_deportista = None
+    mejor_promedio = float("inf")  # Valor inicial muy alto
+
+    # Recorrer el diccionario
+    for nombre, tiempos in deportistas.items():
+
+        # Se calcula el promedio usando la función
+        promedio = calcular_promedio(tiempos)
+
+        # Se muestra el promedio con 2 decimales
+        print(f"{nombre}: promedio = {promedio:.2f}")
+
+        # Comparación para encontrar el mejor (menor tiempo)
+        if promedio < mejor_promedio:
+            mejor_promedio = promedio
+            mejor_deportista = nombre
+
+    # Mostrar el mejor deportista
+    print("\nMEJOR RENDIMIENTO")
+    print(f"{mejor_deportista} con un promedio de {mejor_promedio:.2f}")
+
+    print("\nGracias por usar la appp")
+
+
+# Ejecutar el programa
+main()
